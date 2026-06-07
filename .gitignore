@@ -1,0 +1,39 @@
+# ─── Maven / build ────────────────────────────────────────────────────
+target/
+
+# ─── Secretos / config local (NUNCA versionar) ────────────────────────
+.env
+.env.local
+
+# ─── Adaptadores: el cliente real (con credenciales) NO se versiona ───
+adapters/**/client.mjs
+adapters/**/import-to-xray.mjs
+
+# ─── Claude Code local ────────────────────────────────────────────────
+.claude/*
+!.claude/skills/
+!.claude/skills/**
+!.claude/hooks/
+!.claude/hooks/**
+.claude/settings.local.json
+.claude/settings.json
+
+# ─── Serenity ─────────────────────────────────────────────────────────
+# El reporte y resultados se regeneran con mvn verify; no se versionan.
+# (target/ ya los cubre, pero por claridad)
+
+# ─── Cache derivado (skill doc-to-markdown) ───────────────────────────
+.cache/
+
+# ─── WebDriver binaries (usar autodownload, no commitear) ─────────────
+src/test/resources/webdriver/
+
+# ─── Logs / temporales ────────────────────────────────────────────────
+*.log
+__pycache__/
+*.pyc
+
+# ─── IDE ──────────────────────────────────────────────────────────────
+.idea/
+*.iml
+.vscode/
