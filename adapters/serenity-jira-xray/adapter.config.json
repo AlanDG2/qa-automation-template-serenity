@@ -1,0 +1,17 @@
+{
+  "name": "serenity-jira-xray",
+  "description": "Adaptador HÍBRIDO de ejemplo para Jira + Xray Cloud, específico de Serenity. Dos mitades: (A) trazabilidad vía el plugin nativo de Serenity (tags @issue) y (B) resultados vía importador Cucumber-JSON → Xray. El criterio DoD 8 (evidencia por run) es un TODO explícito en el stub.",
+  "active": false,
+  "dodTicketFile": "dod-ticket.md",
+  "halves": {
+    "A_traceability": "plugin nativo Serenity (@issue tags) — ver jira-plugin-setup.md. No requiere código.",
+    "B_results": "importador Cucumber-JSON → Xray — ver import-to-xray.example.mjs (stub)."
+  },
+  "clientStub": "import-to-xray.example.mjs",
+  "envVars": [
+    "JIRA_BASE_URL", "JIRA_EMAIL", "JIRA_API_TOKEN", "JIRA_PROJECT_KEY",
+    "XRAY_CLIENT_ID", "XRAY_CLIENT_SECRET", "XRAY_BASE_URL"
+  ],
+  "addsCriteria": [6, 7, 8],
+  "criterion8Note": "Evidencia por run NO sale del import JSON; requiere attachEvidencePerRun (Xray GraphQL). Es un TODO explícito, no fingido."
+}
