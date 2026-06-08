@@ -70,6 +70,10 @@ Skills en `.claude/skills/`, cargan on-demand (solo su `description` se precarga
 |---|---|---|
 | `qa-hu-intake` | Protocolo de análisis contextual antes de automatizar una HU | recibís una HU nueva |
 | `qa-risk-test-design` | Diseño de casos por riesgo (NIST/ISTQB): cuántos/qué casos | planeás la cobertura de una HU |
+| `serenity-exploration` | Explorar con DevTools (sin MCP) para encontrar selectores | abordás una pantalla nueva/parcial |
+| `screenplay-authoring` | Crear/extender Actors/Tasks/Questions/Targets (extender-nunca-romper) | tocás una clase Screenplay |
+| `gherkin-screenplay-conventions` | Las 3 reglas del `.feature` + glue delgada | escribís/revisás un `.feature` o glue |
+| `qa-troubleshooting` | Algo falló: auto-healing de Targets + bloqueo + impedimentos | un test falla / hay un bloqueo |
 | `qa-coverage-validation` | Reporte de cobertura CA→test + veredicto (banner DoD) | auditás cobertura de una HU |
 | `qa-testcase-auditor` | Gate GO/NO-GO de calidad antes de cargar casos | revisás un `tests.md` |
 | `qa-bug-report` | Reporte de bug estructurado (gating PASS/ENV) | reportás un bug |
@@ -77,8 +81,6 @@ Skills en `.claude/skills/`, cargan on-demand (solo su `description` se precarga
 | `doc-to-markdown` | PDF→texto UTF-8 antes de leerlo (ahorro de tokens) | vas a leer un `.pdf` |
 | `skill-creator` | Crear una skill nueva, o adaptar una externa (patrón "tomar lo mejor") sin duplicar | aparece una necesidad recurrente que ninguna skill cubre |
 | `skill-doctor` | Linter de calidad de skills: frontmatter, description, punteros, registro | tras crear/adaptar una skill, o al revisar la salud del cerebro |
-
-> El mapa lista **solo skills presentes**. Las 4 skills específicas de Serenity (`screenplay-authoring`, `gherkin-screenplay-conventions`, `serenity-exploration`, `qa-troubleshooting`) están en construcción y se agregan al completarse.
 
 > **Meta-skills universales** (`skill-creator`, `skill-doctor`): el cerebro sabe extenderse a sí mismo. Un proyecto puede crear sus propias skills o adaptar ideas externas cuando el trabajo real lo pida.
 
