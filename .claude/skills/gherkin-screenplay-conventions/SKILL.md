@@ -19,8 +19,16 @@ description: Convenciones para los .feature (Gherkin/Cucumber) y su glue Screenp
    }
    @Entonces("{actor} ve su panel")
    public void veSuPanel(Actor actor) {
-       actor.attemptsTo(Ensure.that(Dashboard.isVisible()).isTrue());   // ← Question + Ensure
+       actor.attemptsTo(Ensure.that(Dashboard.isVisible()).isTrue());   // ← Ensure DSL (recomendado)
    }
+   ```
+   Las dos formas válidas de aserción Screenplay (ambas idiomáticas, elegir una):
+   ```java
+   // a) should + seeThat + Question + matcher Hamcrest (forma clásica):
+   actor.should(seeThat(LoginResult.errorMessage(), equalTo("Credenciales inválidas")));
+
+   // b) Ensure DSL (serenity-ensure, más legible y recomendado por Serenity):
+   actor.attemptsTo(Ensure.that(LoginResult.errorMessage()).isEqualTo("Credenciales inválidas"));
    ```
    **Prohibido en el glue:** WebDriver directo, lógica condicional, selectores, `Thread.sleep`, assertions sueltas. Solo `actor.attemptsTo(Task...)` / `actor.should(seeThat(Question..., matcher))` / `Ensure.that(...)`.
 

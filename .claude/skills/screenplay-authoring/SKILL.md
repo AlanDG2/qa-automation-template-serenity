@@ -29,10 +29,30 @@ Antes de crear una Task/Question nueva:
 | **Question** | Lectura del estado de la app | método estático que devuelve `Question<T>` |
 | **Target** | Localizador con label legible | `Target.the("label").locatedBy("css|xpath")` |
 
-## 3. Patrones de código (basados en el DEMO que compila)
+## 3. Patrones de código
 
-**Task** — clase con factory estático que devuelve `Performable`. El texto de `Task.where("{0} ...")` es lo que aparece en el reporte (`{0}` = nombre del actor):
+### Task — CANÓNICO: una operación de negocio que COMPONE Interactions
+
+Una Task de negocio se arma con interacciones atómicas (`Enter`, `Click`, `Open`), NO con clicks sueltos ni lógica disfrazada. El texto de `Task.where("{0} ...")` es lo que aparece en el reporte (`{0}` = nombre del actor). **Ejemplo idiomático (ilustrativo — usa Targets de ejemplo, no compila contra un proyecto real):**
 ```java
+// LogIn.java — Task de negocio "iniciar sesión" compuesta de interacciones.
+public class LogIn {
+    public static Performable withCredentials(String user, String pass) {
+        return Task.where("{0} inicia sesión como '" + user + "'",
+                Enter.theValue(user).into(LoginForm.USERNAME_FIELD),
+                Enter.theValue(pass).into(LoginForm.PASSWORD_FIELD),
+                Click.on(LoginForm.LOGIN_BUTTON)
+        );
+    }
+}
+```
+Esto es Screenplay idiomático: la Task **compone** `Enter` + `Enter` + `Click` sobre Targets nombrados. El "cómo" (los selectores) vive en los Targets, no en la Task.
+
+> **Composición de orden mayor:** una Task también puede componer **otras Tasks** (ej. `Task.where("{0} se registra y entra", Register.withData(d), LogIn.withCredentials(...))`). Reutilizar > duplicar.
+
+**VARIANTE — Ability custom sin navegador** (el caso del DEMO del template, que **sí compiló**). Cuando la Ability no es web sino del dominio, la Task puede usar una lambda `actor -> ...`:
+```java
+// Add.java — del DEMO (Ability custom UseACalculator, sin WebDriver). VERIFICADO: compila y corre.
 public class Add {
     public static Performable theNumbers(int a, int b) {
         return Task.where("{0} suma " + a + " y " + b,
@@ -41,11 +61,22 @@ public class Add {
     }
 }
 ```
-<!-- EJEMPLO: una Task web real compone interacciones, ej.
-     Task.where("{0} busca '" + term + "'",
-         Enter.theValue(term).into(SEARCH_FIELD).thenHit(Keys.ENTER)) -->
+Usá esta forma SOLO cuando no compongas interacciones web (Ability custom). El caso normal en E2E web es el canónico de arriba.
 
-**Question** — método estático que devuelve `Question<T>` (lambda `actor -> ...`):
+### Question — CANÓNICO: lee estado consultable de la UI
+
+Una Question devuelve `Question<T>` con el estado real de la app. **Ejemplo idiomático (ilustrativo):**
+```java
+// LoginResult.java — lee un texto de la UI.
+public class LoginResult {
+    public static Question<String> errorMessage() {
+        return actor -> Text.of(LoginForm.ERROR_BANNER).answeredBy(actor);
+    }
+}
+```
+Se consume con `actor.should(seeThat(LoginResult.errorMessage(), equalTo("Credenciales inválidas")))` o `Ensure.that(LoginResult.errorMessage()).isEqualTo(...)`.
+
+**VARIANTE — del DEMO** (lee estado de la Ability custom, **VERIFICADO: compila y corre**):
 ```java
 public class TheResult {
     public static Question<Integer> value() {
@@ -53,22 +84,21 @@ public class TheResult {
     }
 }
 ```
-<!-- EJEMPLO: una Question web lee la UI, ej.
-     actor -> Text.of(RESULT_LABEL).answeredBy(actor) -->
 
-**Target** — localizador con label legible (el label sale en el report, desacoplado del selector frágil):
+### Target — localizador con label legible
+
+El label sale en el report, desacoplado del selector frágil:
 ```java
-// EJEMPLO de un Target web (no usado en el DEMO sin navegador):
-public static final Target SEARCH_FIELD = Target.the("campo de búsqueda").locatedBy("#q");
+// Targets de la capability login (ilustrativos).
+public static final Target USERNAME_FIELD = Target.the("campo usuario").locatedBy("#username");
+public static final Target LOGIN_BUTTON   = Target.the("botón Ingresar").locatedBy("#login-btn");
+public static final Target ERROR_BANNER   = Target.the("banner de error").locatedBy(".error-message");
 ```
 
-**Ability custom** (el DEMO usa una; lo normal en web es `BrowseTheWeb`):
-```java
-public class UseACalculator implements Ability {
-    public static UseACalculator withAFreshOne() { return new UseACalculator(); }
-    // ... métodos del dominio
-}
-```
+### Ability
+
+- **Web (lo normal):** `actor.can(BrowseTheWeb.with(driver))` — habilita Targets/interacciones web.
+- **Custom (variante):** una clase que implementa `Ability` para un dominio no-web (como `UseACalculator` del DEMO).
 
 ## 4. Organización de archivos (como el starter oficial)
 
@@ -81,7 +111,7 @@ public class UseACalculator implements Ability {
 [ ] LEER el package de la capability completo si ya existe.
 [ ] Task = clase con factory estático → Performable (no método de instancia).
 [ ] El texto de Task.where("{0} ...") describe la acción de negocio (sale en el report).
-[ ] Question = método estático → Question<T>, usualmente lambda actor -> ...
+[ ] Question = método estático → Question<T>: una lambda que LEE estado de la UI o del dominio (no cualquier lambda — debe consultar estado real).
 [ ] Target con label legible: Target.the("label humana").locatedBy("...").
 [ ] Reutilizar Targets/interacciones existentes; NO duplicar selectores.
 [ ] Componer Tasks con interacciones (Click/Enter/Open) o con otras Tasks.
