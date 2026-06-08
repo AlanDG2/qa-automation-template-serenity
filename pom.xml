@@ -63,6 +63,14 @@
             <artifactId>serenity-screenplay-rest</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- Mobile testing con Appium vía Screenplay. java-client 9.3.0 (Selenium 4.x,
+             alinea con el BOM Serenity). Verificada en Maven Central. -->
+        <dependency>
+            <groupId>io.appium</groupId>
+            <artifactId>java-client</artifactId>
+            <version>9.3.0</version>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>net.serenity-bdd</groupId>
             <artifactId>serenity-ensure</artifactId>

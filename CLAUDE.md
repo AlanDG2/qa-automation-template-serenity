@@ -73,6 +73,7 @@ Skills en `.claude/skills/`, cargan on-demand (solo su `description` se precarga
 | `serenity-exploration` | Explorar con DevTools (sin MCP) para encontrar selectores | abordás una pantalla nueva/parcial |
 | `screenplay-authoring` | Crear/extender Actors/Tasks/Questions/Targets de UI (extender-nunca-romper) | tocás una clase Screenplay de UI |
 | `screenplay-rest-authoring` | API REST con Screenplay: Ability CallAnApi, Tasks Get/Post, Questions que leen el response | automatizás una HU de API / un endpoint |
+| `screenplay-mobile-authoring` | Mobile (Android/iOS) con Serenity + Appium vía Screenplay: Ability con AppiumDriver, Tasks Click/Enter, Targets por accessibility id | automatizás una HU sobre una app móvil |
 | `gherkin-screenplay-conventions` | Las 3 reglas del `.feature` + glue delgada | escribís/revisás un `.feature` o glue |
 | `qa-troubleshooting` | Algo falló: auto-healing de Targets + bloqueo + impedimentos | un test falla / hay un bloqueo |
 | `qa-coverage-validation` | Reporte de cobertura CA→test + veredicto (banner DoD) | auditás cobertura de una HU |

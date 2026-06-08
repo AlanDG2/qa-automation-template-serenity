@@ -28,10 +28,10 @@
 
 ## 🧩 Inventario de skills
 
-Ver la tabla completa en [`CLAUDE.md`](CLAUDE.md) §"Mapa de skills del cerebro". 14 skills:
+Ver la tabla completa en [`CLAUDE.md`](CLAUDE.md) §"Mapa de skills del cerebro". 15 skills:
 - **Universales (cruzan de cualquier template):** `qa-hu-intake`, `qa-risk-test-design`, `qa-continuous-learning`, `doc-to-markdown`, `skill-creator`, `skill-doctor`.
 - **Tocan el gestor de tickets (vía interfaz de adaptador):** `qa-coverage-validation`, `qa-testcase-auditor`, `qa-bug-report`.
-- **Específicas de Serenity:** `screenplay-authoring` (UI), `screenplay-rest-authoring` (API), `gherkin-screenplay-conventions`, `serenity-exploration`, `qa-troubleshooting`.
+- **Específicas de Serenity:** `screenplay-authoring` (UI), `screenplay-rest-authoring` (API), `screenplay-mobile-authoring` (mobile), `gherkin-screenplay-conventions`, `serenity-exploration`, `qa-troubleshooting`.
 
 ## 🚦 Reglas duras (NO negociables)
 
