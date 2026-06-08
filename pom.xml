@@ -57,6 +57,12 @@
             <artifactId>serenity-screenplay-webdriver</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- API testing con RestAssured vía Screenplay (mismo patrón, no capa aparte). Versión desde el BOM. -->
+        <dependency>
+            <groupId>net.serenity-bdd</groupId>
+            <artifactId>serenity-screenplay-rest</artifactId>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>net.serenity-bdd</groupId>
             <artifactId>serenity-ensure</artifactId>

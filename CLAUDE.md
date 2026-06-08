@@ -71,7 +71,8 @@ Skills en `.claude/skills/`, cargan on-demand (solo su `description` se precarga
 | `qa-hu-intake` | Protocolo de análisis contextual antes de automatizar una HU | recibís una HU nueva |
 | `qa-risk-test-design` | Diseño de casos por riesgo (NIST/ISTQB): cuántos/qué casos | planeás la cobertura de una HU |
 | `serenity-exploration` | Explorar con DevTools (sin MCP) para encontrar selectores | abordás una pantalla nueva/parcial |
-| `screenplay-authoring` | Crear/extender Actors/Tasks/Questions/Targets (extender-nunca-romper) | tocás una clase Screenplay |
+| `screenplay-authoring` | Crear/extender Actors/Tasks/Questions/Targets de UI (extender-nunca-romper) | tocás una clase Screenplay de UI |
+| `screenplay-rest-authoring` | API REST con Screenplay: Ability CallAnApi, Tasks Get/Post, Questions que leen el response | automatizás una HU de API / un endpoint |
 | `gherkin-screenplay-conventions` | Las 3 reglas del `.feature` + glue delgada | escribís/revisás un `.feature` o glue |
 | `qa-troubleshooting` | Algo falló: auto-healing de Targets + bloqueo + impedimentos | un test falla / hay un bloqueo |
 | `qa-coverage-validation` | Reporte de cobertura CA→test + veredicto (banner DoD) | auditás cobertura de una HU |
